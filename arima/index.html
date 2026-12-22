@@ -74,7 +74,7 @@ svg { display: block; }
 
 /* ── 1 表紙 ── */
 .hero { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, #090e1b 0, #0d1424 34%, #241630 60%, #5a1024 84%, #2a0915 100%); text-align: center; }
-.scene { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 46%; min-height: 250px; }
+.scene { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 46%; min-height: 250px; overflow: visible; }
 @media (max-height: 760px) { .scene { height: 36%; min-height: 190px; } }
 @media (min-width: 640px) { .scene { height: 34%; min-height: 0; left: 50%; width: auto; aspect-ratio: 600 / 420; transform: translateX(-50%); overflow: visible; } }
 .stars { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: 100%; pointer-events: none; background:
