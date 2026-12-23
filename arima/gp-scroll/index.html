@@ -273,7 +273,16 @@ html:not(.js) .world { display: none; } html:not(.js) .s { background: linear-gr
   if (RM) { it.forEach((o) => { if (o.e.dataset.m !== 'run') o.f(o.e.dataset.m === 'far' ? .5 : 1); else o.f(.5); }); it = []; }
   const all = () => { lane = dot.parentElement.clientHeight; measure(); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true }); addEventListener('resize', all); new ResizeObserver(all).observe(view); all();
-  const more = () => setTimeout(() => { ahead = 3; frame(); }, 600); if (document.readyState === 'complete') more(); else addEventListener('load', more);
+  /* 絵の先読み：表紙が出たあと、残りの絵を上から順に2枚ずつ。速く送っても人物と背景が遅れない */
+  const pull = () => {
+    const q = $$('[data-bg], main img').map((e) => (e.dataset.bg ? `/gp-scroll/img/${e.dataset.bg}.webp` : e)), next = () => {
+      const e = q.shift(); if (!e) return; const i = typeof e === 'string' ? new Image() : e;
+      if (i === e && i.complete && i.naturalWidth) return next();
+      i.addEventListener('load', next, { once: true }); i.addEventListener('error', next, { once: true });
+      if (i === e) i.loading = 'eager'; else i.src = e;
+    }; next(); next();
+  };
+  const more = () => setTimeout(() => { ahead = 3; frame(); pull(); }, 600); if (document.readyState === 'complete') more(); else addEventListener('load', more);
   window.__lp = 1;
 })();
 </script>
