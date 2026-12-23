@@ -12,7 +12,7 @@
 ## 公開前に必要なこと
 
 1. **申込先**：設定済み（2026-12-23）。`https://frankel-keiba.com/fm/33129/zDURqJoZ`（エキスパ）。変えるときは `index.html` の `const APPLY_URL` の1か所
-2. **`tokushoho.html` と `privacy.html`**：最後の画面からリンク済みですが、ページはまだありません。`nenmatsu/` に置いてください。
+2. **`tokushoho.html` と `privacy.html`**：作成済み（2026-12-23、内容は依頼者が確認）。見た目は `nenmatsu/doc.css`。文章を変えたら `build_fonts.py` で書体を作り直す
 3. **実機確認**：iPhone・Android の実機は未確認です（確認はPC上のWebKitとChromium）。
 4. 公開先のURLを変えるときは、`og:url` と `og:image` も直してください。
 
