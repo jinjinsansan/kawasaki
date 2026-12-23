@@ -59,6 +59,11 @@
       "source": "/climax/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/frankel/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
