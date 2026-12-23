@@ -67,7 +67,7 @@ GitHub リポジトリを Vercel に Import → Framework Preset「Other」、Bu
 
 **本番は案B（縦スワイプ）に決定（2026-12-23）**。`arima/vercel.json` でトップ `/` を `/s` へ転送する。申込ボタンは「参加金額」の画面より前には出さない（川崎さんの希望）。
 
-15,000円（税込）。今週の全予想＋有馬記念の最終買い目・診断レポート、特典は T-AI v2 の1月末までの利用権。案A＝縦スクロール `arima/index.html`、案B＝縦スワイプ `arima/s/index.html`（48画面。`/s#7` のように開ける）。どちらを使うかは川崎さんが決める。確認用 https://www.clubkawasaki.net/arima と `/arima/s`。依頼文と原稿全文 `docs/arima-lp/design-prompt.md`、ハンドオフ `docs/arima-lp/handoff/README.md`。
+15,000円（税抜）／16,500円（税込）。LPの表記は税抜（原稿は税込だったが、2026-12-23 に川崎さんの指示で変更）。今週の全予想＋有馬記念の最終買い目・診断レポート、特典は T-AI v2 の1月末までの利用権。案A＝縦スクロール `arima/index.html`、案B＝縦スワイプ `arima/s/index.html`（48画面。`/s#7` のように開ける）。どちらを使うかは川崎さんが決める。確認用 https://www.clubkawasaki.net/arima と `/arima/s`。依頼文と原稿全文 `docs/arima-lp/design-prompt.md`、ハンドオフ `docs/arima-lp/handoff/README.md`。
 
 - 本番：https://arima.clubkawasaki.net （Vercelプロジェクト `kawasaki-arima`、Root Directory は `arima`。DNSはCloudflareに CNAME `arima` → `93bbca1c49832bac.vercel-dns-016.com`（DNS only））
 - 申込URL：`const APPLY_URL` の1か所。**案Aと案Bの両方のファイルを差し替える**
