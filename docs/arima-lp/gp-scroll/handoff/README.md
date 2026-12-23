@@ -1,5 +1,7 @@
 # 引き継ぎ書（案②・縦スクロール型）
 
+> **2026-12-23 本番に決定**：本体は `arima/index.html` に移動（`https://arima.clubkawasaki.net/`）。絵と書体は `arima/gp-scroll/` のまま。以下の `arima/gp-scroll/index.html` は `arima/index.html` と読み替える。
+
 本体は `arima/gp-scroll/index.html`（ビルドなし・1ファイル）。`https://arima.clubkawasaki.net/gp-scroll` で開きます。画像と書体は `/gp-scroll/img/…`・`/gp-scroll/fonts/…`（案①と同じ絵と書体の写し）。手元では `arima/` で `python3 -m http.server` を動かし、`/gp-scroll/index.html` を開いてください。
 
 ## 考え方：1本の映画

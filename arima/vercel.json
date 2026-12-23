@@ -22,8 +22,8 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/s",
+      "source": "/gp-scroll",
+      "destination": "/",
       "permanent": false
     }
   ]
