@@ -1,5 +1,7 @@
 # 引き継ぎ書（縦スクロール型）
 
+> **2026-12-23 切り替え**：本番（`https://nenmatsu.clubfrankel.com`）は縦スクロール型。`nenmatsu/index.html`＝スクロール型、`nenmatsu/swipe.html`＝以前のスワイプ型（`/swipe` で見られる）。`/scroll` は `/` へ転送。戻すときは2つのファイル名を入れ替える。申込先を変えるときは両方の `APPLY_URL` を直す。
+
 本体は `frankel/nenmatsu/scroll/index.html`（ビルドなし・1ファイル）。`https://nenmatsu.clubfrankel.com/scroll` で開きます。画像と書体はスワイプ型の `/img/…`・`/fonts/…` をそのまま使い、新しい画像はありません。手元では `frankel/nenmatsu/` で `python3 -m http.server` を動かし、`/scroll/index.html` を開いてください。
 
 ## 考え方

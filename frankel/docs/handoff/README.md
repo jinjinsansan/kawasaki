@@ -1,5 +1,7 @@
 # 『炎の年末独占プラン』LP 引き継ぎ書
 
+> **2026-12-23 切り替え**：本番（`https://nenmatsu.clubfrankel.com`）は縦スクロール型。`nenmatsu/index.html`＝スクロール型、`nenmatsu/swipe.html`＝以前のスワイプ型（`/swipe` で見られる）。`/scroll` は `/` へ転送。戻すときは2つのファイル名を入れ替える。申込先を変えるときは両方の `APPLY_URL` を直す。
+
 縦スワイプ型・全59画面。`nenmatsu/index.html` を開けば、ビルドなしでそのまま動きます。
 
 | ファイル | 内容 |
