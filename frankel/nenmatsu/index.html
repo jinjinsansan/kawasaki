@@ -161,6 +161,11 @@ html:not(.js) .slot { position: relative; inset: auto; margin: 10vh calc(3 * var
 .nx { width: 100%; padding-top: calc(10 * var(--u)); margin-bottom: calc(-3 * var(--u)); padding-bottom: calc(5 * var(--u)); background: linear-gradient(0deg, rgba(11, 10, 15, .92) 30%, transparent); }
 .yen .cm { font: 600 1em/1 var(--m); margin-right: -.06em; }
 .mail.front .flap { z-index: 5; } .mail.front .flap::after { display: none; } .mail:not(.front) .flap::before { display: none; }
+
+/* 数字：細い線が消えないよう、太めの明朝・単色で見せる（グラデーションを文字に抜くと、実機でにじんで見える） */
+.num, .yen, .no { font-family: var(--m) !important; font-weight: 600 !important; font-feature-settings: "lnum"; }
+.num.foil, .yen.foil, .no.foil { background: none; color: #f6f3ff !important; } .w .num.foil, .paper .num.foil, .paper .yen.foil, .paper .no.foil { background: none; color: #3b2169 !important; }
+.js .yen { transition: color 1.8s var(--slow) 1.2s; } .js .scr:not(.on) .yen { color: #b9a5e2 !important; }
 </style>
 </head>
 <body>
