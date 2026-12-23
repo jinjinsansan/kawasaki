@@ -70,7 +70,7 @@ GitHub リポジトリを Vercel に Import → Framework Preset「Other」、Bu
 15,000円（税抜）／16,500円（税込）。LPの表記は税抜（原稿は税込だったが、2026-12-23 に川崎さんの指示で変更）。今週の全予想＋有馬記念の最終買い目・診断レポート、特典は T-AI v2 の1月末までの利用権。案A＝縦スクロール `arima/index.html`、案B＝縦スワイプ `arima/s/index.html`（48画面。`/s#7` のように開ける）。どちらを使うかは川崎さんが決める。確認用 https://www.clubkawasaki.net/arima と `/arima/s`。依頼文と原稿全文 `docs/arima-lp/design-prompt.md`、ハンドオフ `docs/arima-lp/handoff/README.md`。
 
 - 本番：https://arima.clubkawasaki.net （Vercelプロジェクト `kawasaki-arima`、Root Directory は `arima`。DNSはCloudflareに CNAME `arima` → `93bbca1c49832bac.vercel-dns-016.com`（DNS only））
-- 申込URL：`const APPLY_URL` の1か所。**案Aと案Bの両方のファイルを差し替える**
+- 申込URL：`const APPLY_URL` の1か所。**案Aと案Bの両方のファイルを差し替える**。設定済み（2026-12-23）：https://takashiskeiba.com/fm/33130/RJW2PxXZ （エキスパ、別タブで開く）
 - 公開時：両方のファイルの `<meta name="robots" content="noindex">` を外す。12/24（木）17:00からの枠順抽選の後に出す
 - 特商法 `arima/tokushoho.html`：事業者情報・公式LINE・支払方法（銀行振込）・返品・募集期間は、今までのLPと同じ文にする。提供は 12/26・27、T-AI v2 は 2027/1/31 まで
 - 共有用画像：`arima/ogp.jpg`（元は `docs/arima-lp/handoff/ogp.html`）。差し替えるときはファイル名を変える

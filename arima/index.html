@@ -299,7 +299,7 @@ details { border: 1px solid #c79a3a; } .rcpt { border: 1px solid var(--ink); box
 (() => {
   'use strict';
   /* ▼ 申込先：決まったらここだけ差し替え（'#' の間は、どのボタンも申込の章へ移動するだけ） */
-  const APPLY_URL = '#';
+  const APPLY_URL = 'https://takashiskeiba.com/fm/33130/RJW2PxXZ';
 
   const $$ = (s) => [...document.querySelectorAll(s)];
   if (APPLY_URL !== '#') $$('[data-cta]').forEach((a) => { a.href = APPLY_URL; if (/^https?:/.test(APPLY_URL)) { a.target = '_blank'; a.rel = 'noopener'; } });
