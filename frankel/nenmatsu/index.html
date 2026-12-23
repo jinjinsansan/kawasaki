@@ -148,7 +148,7 @@ body { color: #ebe9f1; font: 400 max(16px, calc(4.25 * var(--u)))/2 var(--g); le
 /* めくり */
 .js, .js body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; } .js body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pinch-zoom; }
 .js .view { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(100 * var(--u)); transform: translateX(-50%); overflow: hidden; }
-.js .scr { position: absolute; inset: 0; min-height: 0; display: none; will-change: transform; } .js .scr.near { display: block; } .js .fit { position: absolute; left: 0; right: 0; top: 0; padding-top: 0; padding-bottom: 0; transform-origin: 50% 0; }
+.js .scr { position: absolute; inset: 0; min-height: 0; display: none; transform: translateY(-300%); } .js .scr.warm, .js .scr.near { display: block; } .js .scr.near { will-change: transform; } .js .fit { position: absolute; left: 0; right: 0; top: 0; padding-top: 0; padding-bottom: 0; transform-origin: 50% 0; }
 html:not(.js) .slot { position: relative; inset: auto; margin: 10vh calc(3 * var(--u)) 0; } html:not(.js) .letter { position: relative; height: auto; } html:not(.js) .env { position: relative; left: 0; right: 0; margin: 0 calc(7 * var(--u)); padding-bottom: calc(60 * var(--u)); } html:not(.js) .mail { bottom: calc(4 * var(--u)); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
@@ -308,7 +308,7 @@ html:not(.js) .slot { position: relative; inset: auto; margin: 10vh calc(3 * var
   if (APPLY_URL !== '#') $$('[data-cta]').forEach((a) => { a.href = APPLY_URL; if (/^https?:/.test(APPLY_URL)) { a.target = '_blank'; a.rel = 'noopener'; } });
   /* 下のボタンは、参加料金より後の画面にだけ出す */
   const docked = (n) => n > applyAt && !('own' in scr[n].dataset);
-  let H = 0, i = 0, cy = 0, mv = false, tm = 0, tp = 0, was = -1, far = 0, drag = false;
+  let H = 0, i = 0, cy = 0, mv = false, tm = 0, tp = 0, was = -1, far = 0, drag = false, gen = 0, raf = 0, ta = 0, nr = [], tw = 0, calm = 0;
 
   /* 文字を、決めた高さの範囲の中央に置く。入りきらないときだけ、縦横同じ比率で縮める */
   const fit = (s) => {
@@ -319,46 +319,53 @@ html:not(.js) .slot { position: relative; inset: auto; margin: 10vh calc(3 * var
     f.style.transform = `translateY(${(a + (b - a - h * k) * v).toFixed(1)}px) scale(${k.toFixed(4)})`; s.dataset.k = k.toFixed(3);
     const l = $('.letter', s); if (l) { l.style.fontSize = ''; const m = $('.lt', l); m.style.zoom = 1; const c = getComputedStyle(l), av = l.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom), q = Math.min(1, av / m.offsetHeight); if (q < 1) m.style.zoom = q; s.dataset.k = q.toFixed(3); }
   };
-  const near = (n, on) => { const s = scr[n]; if (!s || s.classList.contains('near') === on) return; s.classList.toggle('near', on); if (on) { $$('img', s).forEach((m) => { m.loading = 'eager'; }); fit(s); } };
-  const put = (y, ms) => {
-    cy = y;
-    scr.forEach((s, n) => { if (!s.classList.contains('near')) return; s.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.7,.2,1)` : 'none'; s.style.transform = `translate3d(0,${(far && n === was ? -far : n - i) * H + y}px,0)`; });
-  };
-  const size = () => { H = view.clientHeight; root.style.setProperty('--H', H + 'px'); scr.forEach((s) => s.classList.contains('near') && fit(s)); if (!mv && !drag) put(0, 0); fx.size(); wing(0); };
-  const grab = () => { if (mv) { const y = scr[i].getBoundingClientRect().top - view.getBoundingClientRect().top; clearTimeout(tm); mv = false; put(y, 0); } return cy; };
+  /* 文字組みは一度だけ済ませて画面の外に置いておく（warm）。めくるときは、組み済みの画面を動かすだけ */
+  const lay = (s) => { if (s._g === gen) return; s._g = gen; $$('img', s).forEach((m) => { if (m.loading !== 'eager') { m.loading = 'eager'; if (m.decode) m.decode().catch(() => {}); } }); fit(s); };
+  const near = (n, on) => { const s = scr[n]; if (!s || s.classList.contains('near') === on) return; s.classList.toggle('near', on); if (on) { nr.push(n); s.classList.add('warm'); lay(s); } else { nr = nr.filter((k) => k !== n); s.style.transition = s.style.transform = ''; } };
+  const put = (y, ms, ease) => { cy = y; const tr = ms ? `transform ${ms}ms ${ease}` : 'none'; nr.forEach((n) => { const s = scr[n].style; s.transition = tr; s.transform = `translate3d(0,${(far && n === was ? -far : n - i) * H + y}px,0)`; }); };
+  /* 演出が落ち着いて手が空いている間に、近い画面から1枚ずつ組んでおく */
+  const warm = () => { clearTimeout(tw); const rest = 1500 - (performance.now() - calm); if (mv || drag || document.hidden || rest > 0) { tw = setTimeout(warm, Math.max(200, rest)); return; } { let b = -1; for (let d = 1; d < N && b < 0; d++) b = [i + d, i - d].find((n) => scr[n] && scr[n]._g !== gen) ?? -1; if (b < 0) return; scr[b].classList.add('warm'); lay(scr[b]); } tw = setTimeout(warm, 50); };
+  const size = () => { H = view.clientHeight; root.style.setProperty('--H', H + 'px'); const idle = scr.every((s) => s._g === gen); gen++; nr.forEach((n) => lay(scr[n])); if (idle) warm(); if (!mv && !drag) put(0, 0); fx.size(); wing(0); };
+  const grab = () => { if (mv) { const y = scr[i].getBoundingClientRect().top - view.getBoundingClientRect().top; clearTimeout(tm); clearTimeout(ta); mv = false; put(y, 0); } return cy; };
   /* 蝶：画面ごとに決めた場所へ、先に飛んで目線を導く */
   const wing = (ms = 1900) => { const b = scr[i].dataset.b; if (!b) { fly.style.opacity = 0; return; } const [x, y, k, r] = b.split(',').map(Number), W = view.clientWidth; fly.style.transitionDuration = ms ? '' : '0s'; fly.style.transform = `translate(${x / 100 * W}px,${y / 100 * H}px) translate(-50%,-50%) rotate(${r || 0}deg) scale(${k || 1})`; fly.style.opacity = 1; };
   const settle = () => {
-    mv = false; far = 0; was = -1; scr.forEach((s, n) => { if (Math.abs(n - i) > 2) near(n, false); }); put(0, 0);
-    scr[i].classList.add('on'); fx.arrive(scr[i]);
-    clearTimeout(tp); const at = i, prep = (k) => { if (mv || drag || at !== i) return; near(i + [1, -1, 2, -2][k], true); put(0, 0); if (k < 3) tp = setTimeout(prep, 90, k + 1); }; tp = setTimeout(prep, i ? 450 : 900, 0);
+    mv = false; far = 0; was = -1; clearTimeout(ta); [...nr].forEach((n) => { if (n < i - 1 || n > i + 2) near(n, false); }); put(0, 0);
+    scr[i].classList.add('on'); fx.arrive(scr[i]); calm = performance.now();
+    /* 読み上げ・URL・操作の切り替えは、止まってからまとめて */
+    if (cur !== i) { if (cur >= 0) scr[cur].inert = true; scr[i].inert = false; if (cur >= 0) say.textContent = `${i + 1}枚目 ${scr[i].dataset.name}`; if (cur >= 0) try { history.replaceState(null, '', i ? '#' + (i + 1) : location.pathname + location.search); } catch (e) {} cur = i; }
+    clearTimeout(tp); const at = i, prep = (k) => { if (mv || drag || at !== i) return; near(i + [1, -1, 2][k], true); put(0, 0); if (k < 2) tp = setTimeout(prep, 60, k + 1); }; tp = setTimeout(prep, !i ? 900 : [1, -1, 2].every((d) => !scr[i + d] || scr[i + d]._g === gen) ? 60 : 450, 0);
   };
+  let cur = -1;
   const go = (n, v = 0) => {
     n = Math.max(0, Math.min(N - 1, n)); const y = grab(), dir = Math.sign(n - i), first = !scr[i].classList.contains('near');
     fx.stop(); clearTimeout(tp);
     if (dir) {
-      was = i; far = Math.abs(n - i) > 1 ? dir : 0; if (far) scr.forEach((s, k) => { if (k !== was) near(k, false); });
-      near(n, true); scr[was].inert = true; i = n; put(dir * H + y, 0); void scr[i].offsetHeight;
+      was = i; far = Math.abs(n - i) > 1 ? dir : 0; if (far) [...nr].forEach((k) => { if (k !== was) near(k, false); });
+      near(n, true); i = n; put(dir * H + y, 0); void scr[i].offsetHeight;
     } else near(i, true);
-    scr[i].inert = false; prog.style.transform = `scaleX(${i / (N - 1)})`; dock.classList.toggle('on', docked(i)); wing();
-    const dist = Math.abs(cy), ms = RM || first || !dist ? 0 : Math.round(Math.max(240, Math.min(460, v ? dist / Math.abs(v) * 2.2 : 460)));
-    put(0, ms); mv = ms > 0; clearTimeout(tm); if (ms) tm = setTimeout(settle, ms + 20); else settle();
-    if (dir) { say.textContent = `${i + 1}枚目 ${scr[i].dataset.name}`; try { history.replaceState(null, '', i ? '#' + (i + 1) : location.pathname + location.search); } catch (e) {} }
+    prog.style.transform = `scaleX(${i / (N - 1)})`; dock.classList.toggle('on', docked(i)); wing();
+    /* 離した瞬間の指の速さから、そのまま滑らかに減速する（出だしの傾き＝指の速さ） */
+    const dist = Math.abs(cy), sp = Math.abs(v), ms = RM || first || !dist ? 0 : Math.round(sp ? Math.max(280, Math.min(520, 3 * dist / sp)) : 440), k = sp ? Math.max(1, sp * ms / Math.max(1, dist)) : 1.6, x1 = Math.min(.25, 1 / k);
+    put(0, ms, `cubic-bezier(${x1.toFixed(3)},${Math.min(1, k * x1).toFixed(3)},.3,1)`); mv = ms > 0; clearTimeout(tm); clearTimeout(ta);
+    /* 次の画面の文字は、めくり終わりを待たずに灯りはじめる */
+    if (ms) { tm = setTimeout(settle, ms + 20); ta = setTimeout(() => scr[i].classList.add('on'), ms * .45); } else settle();
   };
 
-  /* 指に最初からついてくる。8px動くまではタップとして扱い、そこを起点にする */
-  let y0 = null, by = 0, block = false, pid = null, tr = [];
+  /* 指に最初からついてくる。5px動くまではタップとして扱い、そこを起点にする */
+  let y0 = null, by = 0, ly = 0, block = false, pid = null, tr = [];
   document.addEventListener('pointerdown', (e) => { if (!e.isPrimary || e.button > 0) return; y0 = e.clientY; drag = false; pid = e.pointerId; tr = [[e.timeStamp, y0]]; });
   document.addEventListener('pointermove', (e) => {
     if (y0 === null || e.pointerId !== pid) return; const d = e.clientY - y0;
-    if (!drag) { if (Math.abs(d) <= 8) return; drag = true; try { document.body.setPointerCapture(pid); } catch (er) {} by = grab(); fx.stop(); clearTimeout(tp); near(i - 1, true); near(i + 1, true); y0 += d > 0 ? 8 : -8; }
+    if (!drag) { if (Math.abs(d) <= 5) return; drag = true; try { document.body.setPointerCapture(pid); } catch (er) {} by = ly = grab(); fx.stop(); clearTimeout(tp); near(i - 1, true); near(i + 1, true); y0 += d > 0 ? 5 : -5; }
     tr.push([e.timeStamp, e.clientY]); while (tr.length > 2 && e.timeStamp - tr[0][0] > 90) tr.shift();
-    const y = by + e.clientY - y0; put((i === 0 && y > 0) || (i === N - 1 && y < 0) ? y * .28 : Math.max(-H, Math.min(H, y)), 0);
+    const y = by + e.clientY - y0; ly = (i === 0 && y > 0) || (i === N - 1 && y < 0) ? y * .28 : Math.max(-H, Math.min(H, y));
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (drag) put(ly, 0); });
   });
   const end = (e) => {
     if (y0 === null || e.pointerId !== pid) return;
     if (drag) {
-      const a = tr[0], b = tr[tr.length - 1], v = e.timeStamp - b[0] > 80 ? 0 : (b[1] - a[1]) / Math.max(8, b[0] - a[0]); drag = false;
+      const a = tr[0], b = tr[tr.length - 1], v = e.timeStamp - b[0] > 80 ? 0 : (b[1] - a[1]) / Math.max(8, b[0] - a[0]); drag = false; if (raf) { cancelAnimationFrame(raf); raf = 0; put(ly, 0); }
       if (e.type === 'pointercancel') go(i); else if (v < -.25) go(cy > H * .5 ? i : i + 1, v); else if (v > .25) go(cy < -H * .5 ? i : i - 1, v); else go(cy < -H * .15 ? i + 1 : cy > H * .15 ? i - 1 : i);
       block = true; setTimeout(() => { block = false; }, 60);
     }
@@ -404,7 +411,7 @@ html:not(.js) .slot { position: relative; inset: auto; margin: 10vh calc(3 * var
   addEventListener('hashchange', () => go(from())); addEventListener('resize', size);
   scr.forEach((s) => { s.inert = true; }); i = from(); H = view.clientHeight; root.style.setProperty('--H', H + 'px');
   if (RM) scr.forEach((s) => s.classList.add('on'));
-  go(i); size(); if (document.fonts) { document.fonts.ready.then(size); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { if (!mv && !drag) size(); }); }
+  go(i); size(); setTimeout(warm, 2600); if (document.fonts) { document.fonts.ready.then(size); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { if (!mv && !drag) size(); }); }
   window.__lp = 1;
 })();
 </script>
