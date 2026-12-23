@@ -160,6 +160,8 @@ summary h3 { display: grid; grid-template-columns: calc(10 * var(--u)) minmax(0,
 .fire canvas { -webkit-mask: linear-gradient(#000 78%, transparent 99%); mask: linear-gradient(#000 78%, transparent 99%); }
 .mail0 .pocket { background: url(/img/envelope.webp) 0 0 / 100% 100%; clip-path: polygon(0 16%, 37% 58.4%, 38.3% 68.1%, 40.8% 74.2%, 44.4% 78.6%, 47.1% 80.2%, 50% 80.8%, 52.9% 80.2%, 55.6% 78.6%, 59.2% 74.2%, 61.7% 68.1%, 63% 58.4%, 100% 16%, 100% 100%, 0 100%); }
 .sn { position: absolute; inset: 0; }
+.cat.wait > :not(img) { visibility: hidden; }
+.js .far, .js .far * { visibility: hidden !important; animation-play-state: paused !important; } .js .near[data-m="par"] > :first-child, .js .near [data-m="par"] > :first-child { will-change: transform; }
 </style>
 </head>
 <body>
@@ -273,6 +275,14 @@ summary h3 { display: grid; grid-template-columns: calc(10 * var(--u)) minmax(0,
     new ResizeObserver(size).observe(host); document.addEventListener('visibilitychange', run);
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (mode === 'erupt') { if (e.intersectionRatio > .45) host.classList.add('on'); vis = vis && host.classList.contains('on'); } run(); }, { threshold: [0, .5] }).observe(host); if (RM) host.classList.add('on');
   });
+  /* 画面から3枚分より遠い飾りの絵は休ませる（文章は対象外） */
+  const near = new IntersectionObserver((l) => l.forEach((e) => { e.target.classList.toggle('far', !e.isIntersecting); e.target.classList.toggle('near', e.isIntersecting); }), { rootMargin: '300% 0px 300% 0px' });
+  $$('.room, .ar, .cat, .fly, .seal, .oval').forEach((e) => near.observe(e));
+  /* 残りの絵：表紙が出たら、上から順に先回りで読んでおく（速く送っても間に合うように） */
+  const later = [...new Set($$('img[loading="lazy"]').map((m) => m.getAttribute('src')))], pull = () => { const s = later.shift(); if (!s) return; const m = new Image(); m.onload = m.onerror = () => setTimeout(pull, 40); m.src = s; };
+  const ahead = () => setTimeout(() => { pull(); pull(); }, 900); if (document.readyState === 'complete') ahead(); else addEventListener('load', ahead);
+  /* 猫の目の光は、絵が届いてから */
+  $$('.cat').forEach((e) => { const m = $('img', e); if (m && !m.complete) { e.classList.add('wait'); const ok = () => e.classList.remove('wait'); m.addEventListener('load', ok, { once: true }); m.addEventListener('error', ok, { once: true }); } });
   window.__lp = 1;
 })();
 </script>
