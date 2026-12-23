@@ -63,6 +63,18 @@ GitHub リポジトリを Vercel に Import → Framework Preset「Other」、Bu
 - ログインは見本（何を入れても入れる）。noindex
 - T-AI のシステム本体（川崎さんから受け取ったZIP）は非公開。このリポジトリ（公開）には入れない
 
+## 2026年 有馬記念限定プラン LP（`arima/`）
+
+**本番は案B（縦スワイプ）に決定（2026-12-23）**。`arima/vercel.json` でトップ `/` を `/s` へ転送する。申込ボタンは「参加金額」の画面より前には出さない（川崎さんの希望）。
+
+15,000円（税込）。今週の全予想＋有馬記念の最終買い目・診断レポート、特典は T-AI v2 の1月末までの利用権。案A＝縦スクロール `arima/index.html`、案B＝縦スワイプ `arima/s/index.html`（48画面。`/s#7` のように開ける）。どちらを使うかは川崎さんが決める。確認用 https://www.clubkawasaki.net/arima と `/arima/s`。依頼文と原稿全文 `docs/arima-lp/design-prompt.md`、ハンドオフ `docs/arima-lp/handoff/README.md`。
+
+- 本番（予定）：https://arima.clubkawasaki.net 。Vercel で同じリポジトリを別プロジェクトとして Import し、Root Directory を `arima` にする。DNS は Cloudflare に CNAME `arima`（DNS only）
+- 申込URL：`const APPLY_URL` の1か所。**案Aと案Bの両方のファイルを差し替える**
+- 公開時：両方のファイルの `<meta name="robots" content="noindex">` を外す。12/24（木）17:00からの枠順抽選の後に出す
+- 特商法 `arima/tokushoho.html`：支払方法は仮に前回と同じ銀行振込。提供は 12/26・27、T-AI v2 は 2027/1/31 まで
+- 共有用画像：`arima/ogp.jpg`（元は `docs/arima-lp/handoff/ogp.html`）。差し替えるときはファイル名を変える
+
 ## 2026年 クライマックスプラン LP（`climax/`）
 
 T-AI年間プランのダウンセル（15,000円税抜・12月末まで、ジャパンカップから）。ギラギラ系の縦スクロールLP。https://climax.clubkawasaki.net （Vercelプロジェクト `kawasaki-climax`、Root Directory を `climax`。DNSはCloudflareに CNAME `climax` → `61d0d2e44b898080.vercel-dns-016.com`（DNS only）。確認用 https://kawasaki-climax.vercel.app/ ）。依頼文と原稿全文 `docs/climax-lp/design-prompt.md`、ハンドオフ `docs/climax-lp/handoff/README.md`。
