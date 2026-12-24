@@ -25,6 +25,11 @@
       "source": "/gp-scroll",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/card",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
