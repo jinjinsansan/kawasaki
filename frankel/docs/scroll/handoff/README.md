@@ -1,5 +1,7 @@
 # 引き継ぎ書（縦スクロール型）
 
+> **2026-12-24 崩れ対策**：文字サイズには必ず `* var(--tz)` を掛ける（Androidのアプリ内ブラウザが文字だけ拡大すると崩れるため、倍率を測って打ち消す）。高さは `svh`・`lvh` を直接使わず `var(--sv)`・`var(--lv)` を使う（Chrome 107以前・iOS 15.3以前の予備）。
+
 > **2026-12-23 切り替え**：本番（`https://nenmatsu.clubfrankel.com`）は縦スクロール型。`nenmatsu/index.html`＝スクロール型、`nenmatsu/swipe.html`＝以前のスワイプ型（`/swipe` で見られる）。`/scroll` は `/` へ転送。戻すときは2つのファイル名を入れ替える。申込先を変えるときは両方の `APPLY_URL` を直す。
 
 本体は `frankel/nenmatsu/scroll/index.html`（ビルドなし・1ファイル）。`https://nenmatsu.clubfrankel.com/scroll` で開きます。画像と書体はスワイプ型の `/img/…`・`/fonts/…` をそのまま使い、新しい画像はありません。手元では `frankel/nenmatsu/` で `python3 -m http.server` を動かし、`/scroll/index.html` を開いてください。
